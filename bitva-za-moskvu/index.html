@@ -11,6 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Герои Московской битвы · Цифровой музей">
   <meta property="og:image" content="https://f3st8.github.io/bitva-za-moskvu/assets/hero.jpg">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
   <script defer src="photo-sources.js"></script>
   <script defer src="museum.js"></script>
@@ -22,7 +23,7 @@
 <body id="top">
 <a class="skip" href="#main">К содержанию</a>
 <header class="header"><div class="wrap header-inner">
-  <a class="brand" href="#top"><span class="mark" aria-hidden="true">✦</span><span>Страницы народного подвига<small>Цифровой музей</small></span></a>
+  <a class="brand" href="#top"><img class="mark" src="assets/museum-mark.png" alt="" width="44" height="44"><span>Страницы народного подвига<small>Цифровой музей</small></span></a>
   <nav aria-label="Разделы музея"><a href="#family">Семейная история</a><a href="#timeline">Карта и даты</a><a href="#heroes">Герои</a><a href="#archive">Архив</a></nav>
   <span class="header-date">1941 / 1942</span>
 </div></header>
@@ -50,13 +51,13 @@
         <div class="family-copy">
           <p class="family-years">1918–2000</p>
           <h3>От миномётного расчёта до службы в авиаполку</h3>
-          <p>В семейном докладе указано, что Николай Петрович Воронов служил с 1941 по 1946 год. Его военная биография начиналась в стрелковой части, а с 1943 года была связана с авиацией.</p>
+          <p>Николай Петрович Воронов служил с 1941 по 1946 год. Сначала он был миномётчиком, а в 1943 году перешёл в авиационный полк.</p>
           <dl class="family-service">
-            <div><dt>Ноябрь 1941 — февраль 1943</dt><dd>Миномётчик. В семейной записи часть обозначена как «35 стрелковая дивизия».</dd></div>
-            <div><dt>Февраль 1943 — май 1946</dt><dd>Стрелок авиавооружения в 289-м штурмовом авиационном полку, по сведениям семейного доклада.</dd></div>
-            <div><dt>Апрель 2000</dt><dd>Николай Петрович умер. В семейной записи указан возраст 82 года.</dd></div>
+            <div><dt>Ноябрь 1941 — февраль 1943</dt><dd>Миномётчик. Номер стрелковой дивизии уточняется.</dd></div>
+            <div><dt>Февраль 1943 — май 1946</dt><dd>Стрелок авиавооружения в 289-м штурмовом авиационном полку.</dd></div>
+            <div><dt>Апрель 2000</dt><dd>Николай Петрович умер в возрасте 82 лет.</dd></div>
           </dl>
-          <a class="text-link" href="sources.html#family-source">Сведения о семейном источнике</a>
+          <a class="text-link" href="sources.html#family-source">Материалы семейного архива</a>
         </div>
       </div>
       <div class="family-details">
@@ -69,7 +70,7 @@
         </div>
         <div class="evidence">
           <h3>Что ещё предстоит проверить</h3>
-          <p>Семейный доклад датирует начало службы ноябрём 1941 года. Сводка боевого состава на 1 декабря относит 35-ю стрелковую дивизию к 35-й армии Дальневосточного фронта. Чтобы подтвердить или исключить связь с Московской битвой, нужно уточнить часть и место службы Николая Петровича в 1941–1942 годах.</p>
+          <p>Служба началась в ноябре 1941 года. Указанная в семейных материалах 35-я стрелковая дивизия на 1 декабря 1941 года числилась в составе 35-й армии Дальневосточного фронта. Чтобы подтвердить или исключить связь с Московской битвой, нужно уточнить часть и место службы Николая Петровича в 1941–1942 годах.</p>
           <p><a class="text-link" href="https://tashv.narod.ru/BoevojSostavSA/1941/19411201.html" target="_blank" rel="noopener">Боевой состав Советской армии на 1 декабря 1941 года</a></p>
           <p>Переход в авиаполк датирован февралем 1943 года. Поэтому операции полка, проведённые в 1942 году, нельзя отнести к личному боевому пути Николая Петровича.</p>
         </div>
@@ -80,15 +81,26 @@
       </div>
     </div>
   </section>
+  <aside class="flight-band" aria-label="Авиация военного времени">
+    <div class="wrap flight-inner">
+      <div class="flight-caption"><p class="kicker">АВИАЦИЯ ВОЕННОГО ВРЕМЕНИ</p><p><strong>Ил-2</strong> <span>Силуэт одноместного штурмовика</span></p></div>
+      <div class="flight-sky" aria-hidden="true">
+        <img class="flight-plane flight-plane--lead" src="assets/il2-silhouette.png" alt="" width="338" height="277">
+        <img class="flight-plane flight-plane--trail" src="assets/il2-silhouette.png" alt="" width="338" height="277">
+      </div>
+    </div>
+  </aside>
   <section class="atlas section" id="timeline" aria-labelledby="timeline-title">
     <div class="wrap">
       <div class="section-head"><div><p class="kicker">СЕНТЯБРЬ 1941 — АПРЕЛЬ 1942</p><h2 id="timeline-title">Карта битвы</h2></div><p>Выберите событие или точку на карте. Узнайте, что происходило в Москве, под Волоколамском, Тулой и Наро-Фоминском.</p></div>
       <div class="atlas-layout">
-        <div class="atlas-map" aria-label="Схематическая карта западных и южных подступов к Москве">
-          <div class="map-grid" aria-hidden="true"></div>
-          <div class="map-north" aria-hidden="true">С <span>↑</span></div>
-          <div id="map-markers" class="map-markers"></div>
-          <p class="map-note">Схема населённых пунктов. Линии фронта и границы не нанесены.</p>
+        <div class="atlas-map" aria-label="Карта западных и южных подступов к Москве">
+          <div class="map-geography">
+            <img class="map-background" src="assets/moscow-region.webp" alt="" loading="lazy" width="1200" height="930">
+            <div class="map-north" aria-hidden="true">С <span>↑</span></div>
+            <div id="map-markers" class="map-markers"></div>
+          </div>
+          <div class="map-note"><span>Современная география. Линии фронта не нанесены.</span><a href="sources.html#map-source">Данные карты</a></div>
         </div>
         <div class="atlas-story">
           <div class="atlas-event" id="event" aria-live="polite"></div>
@@ -147,7 +159,7 @@
 
 </main>
 <footer><div class="wrap footer-inner">
-  <div><a class="brand" href="#top"><span class="mark" aria-hidden="true">✦</span><span>Герои Московской битвы<small>Цифровой музей</small></span></a><p>К 85-летию начала контрнаступления под Москвой.</p></div>
+  <div><a class="brand" href="#top"><img class="mark" src="assets/museum-mark.png" alt="" width="44" height="44"><span>Герои Московской битвы<small>Цифровой музей</small></span></a><p>К 85-летию начала контрнаступления под Москвой.</p></div>
   <div class="footer-links"><a href="https://www.prlib.ru/history/619184" target="_blank" rel="noopener">Историческая справка</a><a href="sources.html">Источники экспозиции</a><a href="#top">В начало</a></div>
 </div></footer>
 <dialog id="detail" aria-labelledby="dialog-title"><div class="dialog-shell" data-lenis-prevent><form method="dialog"><button class="close" aria-label="Закрыть" autofocus>×</button></form><div id="dialog-content"></div></div></dialog>

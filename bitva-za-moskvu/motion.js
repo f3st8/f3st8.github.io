@@ -26,6 +26,44 @@ if (window.gsap && window.ScrollTrigger) {
       });
     }
 
+    const flight = document.querySelector('.flight-band');
+    const sky = flight?.querySelector('.flight-sky');
+    let flightFrame = 0;
+    const clampProgress = gsap.utils.clamp(0, 1);
+    const aircraft = sky ? [...sky.querySelectorAll('.flight-plane')].map(plane => ({
+      plane,
+      x: gsap.quickSetter(plane, 'x', 'px'),
+      y: gsap.quickSetter(plane, 'y', 'px'),
+      rotation: gsap.quickSetter(plane, 'rotation', 'deg'),
+      opacity: gsap.quickSetter(plane, 'opacity')
+    })) : [];
+
+    function paintFlight() {
+      flightFrame = 0;
+      const viewport = window.innerHeight;
+      const frame = flight.getBoundingClientRect();
+      const elapsed = (viewport * 0.91 - frame.top) / (viewport * 0.76 + frame.height);
+      aircraft.forEach((plane, index) => {
+        const progress = clampProgress((elapsed - index * 0.10) / 0.9);
+        const startX = -sky.clientWidth * (0.66 - index * 0.1) - plane.plane.offsetWidth;
+        const endX = sky.clientWidth * (0.56 + index * 0.17);
+        plane.x(startX + (endX - startX) * progress);
+        plane.y(24 - 54 * progress);
+        plane.rotation(63 + 14 * progress);
+        plane.opacity(Math.min(1, progress * 8, (1 - progress) * 8) * (index ? 0.72 : 1));
+      });
+    }
+
+    function queueFlight() {
+      if (!flightFrame) flightFrame = window.requestAnimationFrame(paintFlight);
+    }
+
+    if (sky) {
+      paintFlight();
+      window.addEventListener('scroll', queueFlight, { passive: true });
+      window.addEventListener('resize', queueFlight);
+    }
+
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener('load', refresh, { once: true });
     const pauseOnDialog = () => {
@@ -38,6 +76,10 @@ if (window.gsap && window.ScrollTrigger) {
     if (dialog) observer.observe(dialog, { attributes: true, attributeFilter: ['open'] });
     return () => {
       window.removeEventListener('load', refresh);
+      window.removeEventListener('scroll', queueFlight);
+      window.removeEventListener('resize', queueFlight);
+      if (flightFrame) window.cancelAnimationFrame(flightFrame);
+      aircraft.forEach(({ plane }) => { plane.removeAttribute('style'); });
       observer.disconnect();
       if (lenis) {
         gsap.ticker.remove(tick);
