@@ -15,10 +15,16 @@ const people = [
    lead:'Осенью 1941 года его кавалеристы прикрывали отход советских войск на Волоколамском направлении.',
    story:'В ноябре Доватор возглавил 3-й кавалерийский корпус, вскоре преобразованный во 2-й гвардейский. Корпус участвовал в обороне Москвы и декабрьском контрнаступлении. Доватор погиб 19 декабря у деревни Палашкино и был посмертно удостоен звания Героя Советского Союза.',
    source:'https://tatarica.org/ru/razdely/voennoe-delo/personalii/dovator-lev-mihajlovich', sourceName:'Биография в Татарской энциклопедии'},
+  {"id": "konev", "name": "Иван Конев", "full": "Иван Степанович Конев", "years": "1897–1973", "group": "command", "role": "Командующий Калининским фронтом", "lead": "В октябре 1941 года Конев возглавил Калининский фронт, прикрывавший северо-западные подступы к Москве.", "story": "Войска фронта начали контрнаступление 5 декабря. 16 декабря 1941 года Конев доложил об освобождении Калинина, нынешней Твери. В Президентской библиотеке сохранилось его боевое донесение.", "source": "https://www.prlib.ru/item/1865523", "sourceName": "Боевое донесение Конева"},
+  {"id": "govorov", "name": "Леонид Говоров", "full": "Леонид Александрович Говоров", "years": "1897–1955", "group": "command", "role": "Командующий 5-й армией", "lead": "В октябре 1941 года Говоров возглавил 5-ю армию, которая обороняла подступы к Москве на Можайском направлении.", "story": "В начале декабря армия участвовала в общем контрнаступлении Западного фронта. В январе 1942 года её войска освободили Можайск. Весной Говорова направили на Ленинградский фронт.", "source": "https://victorymuseum.ru/external-navigation/marshaly-pobedy/130150/", "sourceName": "Биография в Музее Победы"},
   {id:'zoya', name:'Зоя Космодемьянская', full:'Зоя Анатольевна Космодемьянская', years:'1923–1941', group:'recon', role:'Боец разведывательной части',
    lead:'Восемнадцатилетняя москвичка осенью 1941 года добровольно вступила в разведывательно-диверсионную часть Западного фронта.',
    story:'Во время задания на занятой противником территории её схватили. 29 ноября 1941 года Космодемьянскую казнили в деревне Петрищево. В феврале 1942 года ей посмертно присвоили звание Героя Советского Союза.',
-   source:'https://www.prlib.ru/history/2065444', sourceName:'Президентская библиотека'}
+   source:'https://www.prlib.ru/history/2065444', sourceName:'Президентская библиотека'},
+  {"id": "voloshina", "name": "Вера Волошина", "full": "Вера Даниловна Волошина", "years": "1919–1941", "group": "recon", "role": "Боец разведывательной части", "lead": "Осенью 1941 года Волошина добровольно вступила в разведывательно-диверсионную часть Западного фронта и выходила с группой за линию фронта.", "story": "Во время ноябрьского задания она была ранена и попала в плен. 29 ноября 1941 года её казнили в Головкове, в тот же день, что и Зою Космодемьянскую. В 1994 году Волошиной посмертно присвоили звание Героя Российской Федерации.", "source": "https://nfreg.ru/novosti/pamyat-o-razvedchitse/", "sourceName": "Материалы Наро-Фоминского городского округа"},
+  {"id": "kolesova", "name": "Елена Колесова", "full": "Елена Фёдоровна Колесова", "years": "1920–1942", "group": "recon", "role": "Разведчица части № 9903", "lead": "До войны Колесова работала в московской школе. Осенью 1941 года она вступила в часть № 9903 разведотдела Западного фронта.", "story": "Под Москвой Колесова выполняла разведывательные задания в тылу противника, в том числе в районе Старой Рузы. Позднее она возглавила группу, действовавшую в оккупированной Белоруссии.", "source": "https://mpei.ru/victory_75/Pages/heroes/KolesovaEF.aspx", "sourceName": "Биография на сайте МЭИ", "document": "Старая Руза"},
+  {"id": "krainov", "name": "Борис Крайнов", "full": "Борис Сергеевич Крайнов", "years": "Ноябрь 1941", "group": "recon", "role": "Командир разведгруппы части № 9903", "lead": "Крайнов командовал группой разведывательно-диверсионной части Западного фронта. В ноябре 1941 года в её составе действовала Зоя Космодемьянская.", "story": "Его донесение о задании группы помогает восстановить маршрут разведчиков и понять, как их пути разошлись в районе Петрищева.", "source": "https://1941-1942.ru/vtoroe-zadanie-gruppy-b-s-krajnova/", "sourceName": "Маршрут и донесение группы Крайнова", "document": "Петрищево"},
+  {"id": "chekalin", "name": "Александр Чекалин", "full": "Александр Павлович Чекалин", "years": "1925–1941", "group": "recon", "role": "Партизан-разведчик отряда «Передовой»", "lead": "Осенью 1941 года Чекалин был разведчиком партизанского отряда «Передовой», действовавшего в Тульской области.", "story": "Он собирал сведения о противнике в районе Лихвина. В ноябре 1941 года Чекалин попал в плен и был казнён. В начале 1942 года ему посмертно присвоили звание Героя Советского Союза.", "source": "https://1418museum.ru/eksponaty/13g_exb-1209/", "sourceName": "Личные вещи Чекалина в музее «Дорога Памяти»"}
 ];
 
 const battleOpening = 'https://www.prlib.ru/history/619587';
@@ -35,21 +41,21 @@ const places = [
 
 const events = [
   {date:'30 сентября 1941', short:'Начало битвы', title:'От Брянска до Вязьмы', phase:'Оборона', points:['vyazma'],
-   body:'Немецкие войска начали наступление на московском направлении. В октябре советские войска вели тяжёлые оборонительные бои под Брянском и Вязьмой. Часть соединений оказалась в окружении, а оборону столицы пришлось восстанавливать на новых рубежах.', source:battleOpening},
+   paragraphs:["30 сентября удар пришёлся по войскам Брянского фронта. 2 октября основные силы немецкой группы армий «Центр» начали наступление на западном направлении. В начале октября под Вязьмой и Брянском были окружены крупные советские соединения.", "Окружённые части продолжали сопротивляться, пока советское командование собирало новые силы для обороны столицы. На западных подступах к Москве особенно важной стала Можайская линия обороны."], source:battleOpening},
   {date:'24 октября 1941', short:'Оборона Тулы', title:'Южные подступы', phase:'Оборона', points:['tula'],
-   body:'Оборона Тулы началась в конце октября. Вместе с частями Красной армии город защищал Тульский рабочий полк. Удержание Тулы помогло сорвать попытку обойти Москву с юга.', source:'https://www.prlib.ru/history/619660'},
+   paragraphs:["Тула прикрывала южные подступы к столице и была крупным промышленным центром. Вместе с частями Красной армии её обороняли бойцы Тульского рабочего полка. Горожане строили укрепления и помогали снабжать защитников.", "Немецкие войска пытались обойти город. Тула удержалась, что помешало наступлению на Москву с юга. В декабре советские войска перешли здесь в наступление и отодвинули фронт от города."], source:'https://www.prlib.ru/history/619660'},
   {date:'7 ноября 1941', short:'Парад в Москве', title:'Парад на Красной площади', phase:'Оборона', points:['moscow'],
-   body:'Военный парад прошёл в годовщину Октябрьской революции. На фотографии Анатолия Гаранина, открывающей экспозицию, войска направляются к фронту после парада.', source:photoSource('hero'), label:'Фотография парада и её описание'},
+   paragraphs:["Утром 7 ноября на Красной площади прошёл военный парад в годовщину Октябрьской революции. В нём участвовали пехотинцы, кавалеристы и танкисты. В это время столица оставалась прифронтовым городом.", "Парад показал, что Москва продолжает обороняться. Снимок Анатолия Гаранина в экспозиции запечатлел войска, направлявшиеся к фронту после парада."], source:photoSource('hero'), label:'Фотография парада и её описание'},
   {date:'16 ноября 1941', short:'Волоколамское направление', title:'Волоколамский рубеж', phase:'Оборона', points:['volokolamsk'],
-   body:'На подступах к Волоколамску шли тяжёлые бои. Среди соединений, оборонявших это направление в составе 16-й армии Константина Рокоссовского, была 316-я стрелковая дивизия.', source:people[1].source, label:'Воспоминания участников битвы'},
+   paragraphs:["В середине ноября немецкие войска возобновили наступление на московском направлении. За подступы к Волоколамскому шоссе сражались соединения 16-й армии Константина Рокоссовского. Среди них была 316-я стрелковая дивизия.", "Шоссе вело к северо-западным окраинам Москвы. Под давлением противника части 16-й армии отходили на новые позиции и снова вступали в бой, пока в начале декабря Западный фронт не перешёл в контрнаступление."], source:people[1].source, label:'Воспоминания участников битвы'},
   {date:'29 ноября 1941', short:'Петрищево', title:'Зоя Космодемьянская', phase:'Оборона', points:['petrishchevo'],
-   body:'В ноябре Зоя Космодемьянская выполняла задание в тылу противника. В деревне Петрищево её схватили и 29 ноября казнили. В феврале 1942 года ей посмертно присвоили звание Героя Советского Союза.', source:people[3].source},
+   paragraphs:["Зоя Космодемьянская осенью 1941 года добровольно вступила в разведывательно-диверсионную часть Западного фронта. Во время задания в занятой противником деревне Петрищево её схватили. 29 ноября, в возрасте 18 лет, Зоя была казнена.", "В январе 1942 года о её гибели рассказала газета «Правда». В феврале Космодемьянской посмертно присвоили звание Героя Советского Союза. История Петрищева показывает, что борьба шла и за линией фронта."], source:people.find(person => person.id === "zoya").source},
   {date:'5–6 декабря 1941', short:'Контрнаступление', title:'Перелом под Москвой', phase:'Контрнаступление', points:['moscow','tula'],
-   body:'5 декабря в контрнаступление перешли войска Калининского фронта, 6 декабря — Западного. В декабре советские войска освободили Клин и Калинин (ныне Тверь). Угроза непосредственного захвата столицы отступила.', source:counteroffensive},
+   paragraphs:["5 декабря в контрнаступление перешли войска Калининского фронта, 6 декабря к ним присоединились армии Западного фронта. Советские войска действовали как к северо-западу от Москвы, так и на южных подступах к ней.", "В декабре были освобождены, в частности, Клин и Калинин (ныне Тверь). Противник отошёл от столицы. Отсюда принято отсчитывать наступательный этап Московской битвы."], source:counteroffensive},
   {date:'26 декабря 1941', short:'Наро-Фоминск', title:'Освобождение Наро-Фоминска', phase:'Контрнаступление', points:['naro'],
-   body:'К исходу 25 декабря ударные группы 33-й армии завязали бои за Наро-Фоминск. 26 декабря город освободили. На этом участке советские войска продолжили наступление в направлении Боровска.', source:'https://www.prlib.ru/history/1831749'},
+   paragraphs:["В конце декабря части 33-й армии Западного фронта начали бои за Наро-Фоминск. К исходу 25 декабря ударные группы завязали бой за город и 26 декабря освободили его.", "Наро-Фоминск стоял на реке Наре, на юго-западном направлении от Москвы. После его освобождения наступление продолжилось в направлении Боровска."], source:'https://www.prlib.ru/history/1831749'},
   {date:'20 апреля 1942', short:'Завершение битвы', title:'Итог Московской битвы', phase:'Общее наступление', points:['vyazma'],
-   body:'Завершилась Ржевско-Вяземская наступательная операция. 20 апреля принято считать концом Московской битвы. Захват столицы был сорван, хотя бои на центральном участке фронта продолжались.', source:history}
+   paragraphs:["20 апреля завершилась Ржевско-Вяземская наступательная операция. Она началась в январе 1942 года в продолжение декабрьского контрнаступления. Этой датой обычно заканчивают хронологию Московской битвы.", "План захвата Москвы был сорван, угроза непосредственного штурма столицы отступила. В то же время немецкая группировка сохраняла позиции под Ржевом и Вязьмой, а бои на центральном участке фронта продолжались."], source:history}
 ];
 
 const portraitList = document.querySelector('#portraits');
@@ -76,13 +82,21 @@ function showDialog(content) {
   dialog.showModal();
 }
 
+function documentCover(person) {
+  return '<div class="archive-cover" aria-hidden="true"><span>Часть № 9903</span><strong>' +
+    person.document + '</strong><span>Архивные материалы</span></div>';
+}
+
 function showPerson(person) {
   const photo = photographs[person.id];
-  showDialog('<article class="bio-layout"><img src="' + imagePath(person.id) + '" alt="' + person.name +
-    '"><div class="dialog-copy"><p class="kicker">' + person.years + '</p><h2 id="dialog-title">' +
+  const visual = photo ? '<img src="' + imagePath(person.id) + '" alt="' + (photo.caption || photo.title) + '">' :
+    documentCover(person);
+  const credit = photo ? '<p><small>' + (photo.caption ? 'Фото места памяти' : 'Изображение') +
+    (photo.date ? ' · ' + photo.date : '') + ' · ' + photoCredit(person.id) + '</small></p>' : '';
+  showDialog('<article class="bio-layout">' + visual +
+    '<div class="dialog-copy"><p class="kicker">' + person.years + '</p><h2 id="dialog-title">' +
     person.full + '</h2><p><strong>' + person.role + '</strong></p><p>' + person.lead + '</p><p>' +
-    person.story + '</p><p>' + link(person.source, person.sourceName) + '</p><p><small>Фото' +
-    (photo.date ? ' · ' + photo.date : '') + ' · ' + photoCredit(person.id) + '</small></p></div></article>');
+    person.story + '</p><p>' + link(person.source, person.sourceName) + '</p>' + credit + '</div></article>');
 }
 
 function normalize(text) {
@@ -99,8 +113,11 @@ function renderPeople() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'portrait';
-    button.innerHTML = '<figure><img alt="" loading="lazy" src="' + imagePath(person.id) +
-      '"></figure><span class="info"><span class="role">' + person.role + '</span><strong>' + person.name +
+    const photo = photographs[person.id];
+    const visual = photo ? '<img alt="" loading="lazy" src="' + imagePath(person.id) + '">' +
+      (photo.caption ? '<figcaption>' + photo.caption + '</figcaption>' : '') : documentCover(person);
+    button.innerHTML = '<figure>' + visual + '</figure><span class="info"><span class="role">' +
+      person.role + '</span><strong>' + person.name +
       '</strong><span class="read">Читать биографию</span></span>';
     button.addEventListener('click', () => showPerson(person));
     return button;
@@ -151,17 +168,34 @@ const mapButtons = places.map(place => {
   return button;
 });
 
+const eventArticles = events.map(event => {
+  const article = document.createElement('article');
+  article.className = 'event-content';
+  article.innerHTML = '<p class="event-phase">' + event.phase + '</p><p class="event-date">' +
+    event.date + '</p><h3>' + event.title + '</h3>' + event.paragraphs.map(paragraph =>
+      '<p class="event-description">' + paragraph + '</p>').join('') +
+    '<p class="event-source">' + link(event.source, event.label || 'Читать в Президентской библиотеке') + '</p>';
+  return article;
+});
+eventPanel.append(...eventArticles);
+
 function showEvent(index) {
   currentEvent = index;
   const event = events[index];
   dateButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-  mapButtons.forEach(button => button.classList.toggle('highlight', event.points.includes(button.dataset.place)));
+  mapButtons.forEach(button => {
+    const active = event.points.includes(button.dataset.place);
+    button.classList.toggle('highlight', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  eventArticles.forEach((article, i) => {
+    const inactive = i !== index;
+    article.inert = inactive;
+    article.setAttribute('aria-hidden', String(inactive));
+  });
   previous.setAttribute('aria-disabled', String(index === 0));
   next.setAttribute('aria-disabled', String(index === events.length - 1));
   count.textContent = (index + 1) + ' / ' + events.length;
-  eventPanel.innerHTML = '<div class="event-content"><p class="event-phase">' + event.phase +
-    '</p><p class="event-date">' + event.date + '</p><h3>' + event.title + '</h3><p class="event-description">' +
-    event.body + '</p>' + link(event.source, event.label || 'Читать в Президентской библиотеке') + '</div>';
 }
 
 previous.addEventListener('click', () => { if (currentEvent > 0) showEvent(currentEvent - 1); });

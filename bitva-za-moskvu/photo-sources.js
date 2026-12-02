@@ -9,7 +9,11 @@ const photographs = {
   zhukov: {title:'Георгий Жуков', file:'Zhukov 1945 E010750410-v8 (cropped).jpg', by:'Сотрудник правительства Канады · Библиотека и архив Канады', date:'1945', text:'Фрагмент фотографии Георгия Жукова, сделанной в Берлине в июле 1945 года.'},
   rokossovsky: {title:'Константин Рокоссовский', file:'Konstanty Rokossowski, 1945.jpg', by:'Григорий Вайль', date:'Начало 1945 года', text:'Парадный портрет маршала Советского Союза. Снимок представлен в русскоязычном фотоархиве «Военный альбом».', publication:'https://waralbum.ru/55660/', publicationName:'Снимок в «Военном альбоме»'},
   dovator: {title:'Лев Михайлович Доватор', file:'Лев Михайлович Доватор.jpg', by:'Автор неизвестен', date:'1941', text:'Архивный портрет Льва Доватора.'},
-  zoya: {title:'Зоя Космодемьянская', file:'Zoya Kosmodemyanskaya, 1941.png', by:'Автор неизвестен', date:'Около 1941 года', text:'Портрет Зои Космодемьянской. В феврале 1942 года фотография была опубликована в газетах «Правда» и «Комсомольская правда».'}
+  zoya: {title:'Зоя Космодемьянская', file:'Zoya Kosmodemyanskaya, 1941.png', by:'Автор неизвестен', date:'Около 1941 года', text:'Портрет Зои Космодемьянской. В феврале 1942 года фотография была опубликована в газетах «Правда» и «Комсомольская правда».'},
+  konev: {"title": "Иван Степанович Конев", "file": "Ivan Konev 1945.jpg", "by": "Автор неизвестен", "date": "1945", "text": "Портрет Ивана Конева в военной форме."},
+  govorov: {"title": "Леонид Александрович Говоров", "file": "Leonid Govorov 1.jpg", "by": "Министерство обороны Российской Федерации", "date": "1950", "license": "CC BY 4.0", "licensePath": "by/4.0", "text": "Послевоенный портрет Леонида Говорова."},
+  voloshina: {"title": "Место памяти Веры Волошиной", "file": "Voloshina iva.jpg", "by": "Bosaia · Викисклад", "date": "2009", "text": "Ива в Головкове, связанная с историей гибели Веры Волошиной.", "caption": "Место памяти в Головкове"},
+  chekalin: {"title": "Александр Павлович Чекалин", "file": "Aleksandr Chekalin.jpg", "by": "Автор неизвестен · газета «Известия»", "date": "5 февраля 1942", "text": "Портрет Чекалина, опубликованный в газете «Известия»."}
 };
 
 function imagePath(id) {
@@ -36,8 +40,8 @@ if (photoRecords) {
     const links = photo.family ? ['<a href="#family-source">О семейном источнике</a>'] : [sourceLink(original, 'Оригинал на Викискладе')];
     if (photo.publication) links.unshift(sourceLink(photo.publication, photo.publicationName));
     if (photo.license) {
-      links.push(sourceLink('https://creativecommons.org/licenses/by-sa/3.0/deed.ru',
-        'Лицензия «Атрибуция — Сохранение условий» 3.0'));
+      links.push(sourceLink('https://creativecommons.org/licenses/' + (photo.licensePath || 'by-sa/3.0') + '/deed.ru',
+        'Лицензия ' + photo.license));
     }
     record.innerHTML = '<img src="' + imagePath(id) + '" alt="" loading="lazy">' +
       '<div><p class="source-date">' + photo.date + '</p><h2>' + photo.title + '</h2><p>' + photo.text +
