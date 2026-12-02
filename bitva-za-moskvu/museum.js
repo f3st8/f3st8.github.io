@@ -22,8 +22,8 @@ const people = [
    story:'Во время задания на занятой противником территории её схватили. 29 ноября 1941 года Космодемьянскую казнили в деревне Петрищево. В феврале 1942 года ей посмертно присвоили звание Героя Советского Союза.',
    source:'https://www.prlib.ru/history/2065444', sourceName:'Президентская библиотека'},
   {"id": "voloshina", "name": "Вера Волошина", "full": "Вера Даниловна Волошина", "years": "1919–1941", "group": "recon", "role": "Боец разведывательной части", "lead": "Осенью 1941 года Волошина добровольно вступила в разведывательно-диверсионную часть Западного фронта и выходила с группой за линию фронта.", "story": "Во время ноябрьского задания она была ранена и попала в плен. 29 ноября 1941 года её казнили в Головкове, в тот же день, что и Зою Космодемьянскую. В 1994 году Волошиной посмертно присвоили звание Героя Российской Федерации.", "source": "https://nfreg.ru/novosti/pamyat-o-razvedchitse/", "sourceName": "Материалы Наро-Фоминского городского округа"},
-  {"id": "kolesova", "name": "Елена Колесова", "full": "Елена Фёдоровна Колесова", "years": "1920–1942", "group": "recon", "role": "Разведчица части № 9903", "lead": "До войны Колесова работала в московской школе. Осенью 1941 года она вступила в часть № 9903 разведотдела Западного фронта.", "story": "Под Москвой Колесова выполняла разведывательные задания в тылу противника, в том числе в районе Старой Рузы. Позднее она возглавила группу, действовавшую в оккупированной Белоруссии.", "source": "https://mpei.ru/victory_75/Pages/heroes/KolesovaEF.aspx", "sourceName": "Биография на сайте МЭИ", "document": "Старая Руза"},
-  {"id": "krainov", "name": "Борис Крайнов", "full": "Борис Сергеевич Крайнов", "years": "Ноябрь 1941", "group": "recon", "role": "Командир разведгруппы части № 9903", "lead": "Крайнов командовал группой разведывательно-диверсионной части Западного фронта. В ноябре 1941 года в её составе действовала Зоя Космодемьянская.", "story": "Его донесение о задании группы помогает восстановить маршрут разведчиков и понять, как их пути разошлись в районе Петрищева.", "source": "https://1941-1942.ru/vtoroe-zadanie-gruppy-b-s-krajnova/", "sourceName": "Маршрут и донесение группы Крайнова", "document": "Петрищево"},
+  {"id": "kolesova", "name": "Елена Колесова", "full": "Елена Фёдоровна Колесова", "years": "1920–1942", "group": "recon", "role": "Разведчица части № 9903", "lead": "До войны Колесова работала в московской школе. Осенью 1941 года она вступила в часть № 9903 разведотдела Западного фронта.", "story": "Под Москвой Колесова выполняла разведывательные задания в тылу противника, в том числе в районе Старой Рузы. Позднее она возглавила группу, действовавшую в оккупированной Белоруссии.", "source": "https://mpei.ru/victory_75/Pages/heroes/KolesovaEF.aspx", "sourceName": "Биография на сайте МЭИ"},
+  {"id": "krainov", "name": "Борис Крайнов", "full": "Борис Сергеевич Крайнов", "years": "Ноябрь 1941", "group": "recon", "role": "Командир разведгруппы части № 9903", "lead": "Крайнов командовал группой разведывательно-диверсионной части Западного фронта. В ноябре 1941 года в её составе действовала Зоя Космодемьянская.", "story": "Его донесение о задании группы помогает восстановить маршрут разведчиков и понять, как их пути разошлись в районе Петрищева.", "source": "https://1941-1942.ru/vtoroe-zadanie-gruppy-b-s-krajnova/", "sourceName": "Маршрут и донесение группы Крайнова"},
   {"id": "chekalin", "name": "Александр Чекалин", "full": "Александр Павлович Чекалин", "years": "1925–1941", "group": "recon", "role": "Партизан-разведчик отряда «Передовой»", "lead": "Осенью 1941 года Чекалин был разведчиком партизанского отряда «Передовой», действовавшего в Тульской области.", "story": "Он собирал сведения о противнике в районе Лихвина. В ноябре 1941 года Чекалин попал в плен и был казнён. В начале 1942 года ему посмертно присвоили звание Героя Советского Союза.", "source": "https://1418museum.ru/eksponaty/13g_exb-1209/", "sourceName": "Личные вещи Чекалина в музее «Дорога Памяти»"}
 ];
 
@@ -82,17 +82,11 @@ function showDialog(content) {
   dialog.showModal();
 }
 
-function documentCover(person) {
-  return '<div class="archive-cover" aria-hidden="true"><span>Часть № 9903</span><strong>' +
-    person.document + '</strong><span>Архивные материалы</span></div>';
-}
-
 function showPerson(person) {
   const photo = photographs[person.id];
-  const visual = photo ? '<img src="' + imagePath(person.id) + '" alt="' + (photo.caption || photo.title) + '">' :
-    documentCover(person);
-  const credit = photo ? '<p><small>' + (photo.caption ? 'Фото места памяти' : 'Изображение') +
-    (photo.date ? ' · ' + photo.date : '') + ' · ' + photoCredit(person.id) + '</small></p>' : '';
+  const visual = '<img src="' + imagePath(person.id) + '" alt="' + photo.title + '">';
+  const credit = '<p><small>Портрет · ' + (photo.date ? photo.date + ' · ' : '') +
+    photoCredit(person.id) + '</small></p>';
   showDialog('<article class="bio-layout">' + visual +
     '<div class="dialog-copy"><p class="kicker">' + person.years + '</p><h2 id="dialog-title">' +
     person.full + '</h2><p><strong>' + person.role + '</strong></p><p>' + person.lead + '</p><p>' +
@@ -113,9 +107,7 @@ function renderPeople() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'portrait';
-    const photo = photographs[person.id];
-    const visual = photo ? '<img alt="" loading="lazy" src="' + imagePath(person.id) + '">' +
-      (photo.caption ? '<figcaption>' + photo.caption + '</figcaption>' : '') : documentCover(person);
+    const visual = '<img alt="" loading="lazy" src="' + imagePath(person.id) + '">';
     button.innerHTML = '<figure>' + visual + '</figure><span class="info"><span class="role">' +
       person.role + '</span><strong>' + person.name +
       '</strong><span class="read">Читать биографию</span></span>';

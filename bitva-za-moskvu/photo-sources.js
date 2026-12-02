@@ -12,16 +12,18 @@ const photographs = {
   zoya: {title:'Зоя Космодемьянская', file:'Zoya Kosmodemyanskaya, 1941.png', by:'Автор неизвестен', date:'Около 1941 года', text:'Портрет Зои Космодемьянской. В феврале 1942 года фотография была опубликована в газетах «Правда» и «Комсомольская правда».'},
   konev: {"title": "Иван Степанович Конев", "file": "Ivan Konev 1945.jpg", "by": "Автор неизвестен", "date": "1945", "text": "Портрет Ивана Конева в военной форме."},
   govorov: {"title": "Леонид Александрович Говоров", "file": "Leonid Govorov 1.jpg", "by": "Министерство обороны Российской Федерации", "date": "1950", "license": "CC BY 4.0", "licensePath": "by/4.0", "text": "Послевоенный портрет Леонида Говорова."},
-  voloshina: {"title": "Место памяти Веры Волошиной", "file": "Voloshina iva.jpg", "by": "Bosaia · Викисклад", "date": "2009", "text": "Ива в Головкове, связанная с историей гибели Веры Волошиной.", "caption": "Место памяти в Головкове"},
+  voloshina: {"title": "Вера Даниловна Волошина", "by": "Наро-Фоминский городской округ", "date": "1940", "text": "Фотография Веры Волошиной из публикации к столетию со дня её рождения.", "sourceUrl": "https://nfreg.ru/novosti/k-100-letiyu-so-dnya-rozhdeniya-very-voloshinoj/", "image": "voloshina-portrait.jpg"},
+  kolesova: {"title": "Елена Фёдоровна Колесова", "by": "Московский энергетический институт", "date": "Дата съёмки неизвестна", "text": "Портрет из биографической публикации МЭИ.", "sourceUrl": "https://mpei.ru/victory_75/Pages/heroes/KolesovaEF.aspx"},
+  krainov: {"title": "Борис Сергеевич Крайнов", "by": "Московский педагогический государственный университет", "date": "Дата съёмки неизвестна", "text": "Портрет из материалов о бойцах воинской части № 9903, опубликованных МПГУ.", "sourceUrl": "https://mpgu.su/novosti/vspomnim-poimjonno-aleksandrovny-bulginoj/"},
   chekalin: {"title": "Александр Павлович Чекалин", "file": "Aleksandr Chekalin.jpg", "by": "Автор неизвестен · газета «Известия»", "date": "5 февраля 1942", "text": "Портрет Чекалина, опубликованный в газете «Известия»."}
 };
 
 function imagePath(id) {
-  return 'assets/' + id + '.' + (photographs[id].extension || 'jpg');
+  return 'assets/' + (photographs[id].image || id + '.' + (photographs[id].extension || 'jpg'));
 }
 
 function photoSource(id) {
-  return 'sources.html#' + id;
+  return 'sources.html?v=portraits#' + id;
 }
 
 const photoRecords = document.querySelector('#photo-records');
@@ -37,7 +39,7 @@ if (photoRecords) {
     record.className = 'source-record';
     const original = 'https://commons.wikimedia.org/wiki/File:' +
       encodeURIComponent((photo.file || '').replaceAll(' ', '_')) + '?uselang=ru';
-    const links = photo.family ? ['<a href="#family-source">О семейном источнике</a>'] : [sourceLink(original, 'Оригинал на Викискладе')];
+    const links = photo.family ? ['<a href="#family-source">О семейном источнике</a>'] : [sourceLink(photo.sourceUrl || original, photo.sourceUrl ? 'Публикация с портретом' : 'Оригинал на Викискладе')];
     if (photo.publication) links.unshift(sourceLink(photo.publication, photo.publicationName));
     if (photo.license) {
       links.push(sourceLink('https://creativecommons.org/licenses/' + (photo.licensePath || 'by-sa/3.0') + '/deed.ru',
