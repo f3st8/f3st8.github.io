@@ -13,13 +13,13 @@
   <meta property="og:image" content="https://f3st8.github.io/bitva-za-moskvu/assets/hero.jpg">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css?v=portraits">
-  <link rel="stylesheet" href="exhibition.css?v=museum-6">
+  <link rel="stylesheet" href="exhibition.css?v=museum-9">
   <script defer src="photo-sources.js?v=museum-6"></script>
   <script defer src="museum.js?v=museum-6"></script>
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="assets/vendor/lenis.min.js"></script>
-  <script defer src="motion.js?v=museum-6"></script>
+  <script defer src="motion.js?v=museum-9"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">К содержанию</a>
@@ -33,8 +33,8 @@
     <img class="hero-image" src="assets/hero.jpg" alt="Советские войска на Красной площади после парада" width="1800" height="1188" fetchpriority="high">
     <div class="wrap hero-inner">
       <div class="hero-text">
-        <p class="eyebrow"><span></span>30 СЕНТЯБРЯ 1941 — 20 АПРЕЛЯ 1942</p>
         <h1 id="title"><span>Битва</span><span>за Москву</span></h1>
+        <p class="hero-period">30 сентября 1941 — 20 апреля 1942</p>
         <p class="hero-lede">Оборона столицы в судьбах людей, архивных снимках и документах 1941–1942 годов.</p>
         <div class="hero-actions"><a class="primary" href="#timeline">Открыть карту битвы</a><a class="hero-secondary" href="#family">Семейная история</a></div>
       </div>
@@ -43,7 +43,7 @@
   </section>
   <section class="atlas section" id="timeline" aria-labelledby="timeline-title">
     <div class="wrap">
-      <div class="section-head"><div><p class="kicker">СЕНТЯБРЬ 1941 — АПРЕЛЬ 1942</p><h2 id="timeline-title">Карта битвы</h2></div><p>Выберите событие или точку на карте. Узнайте, что происходило в Москве, под Волоколамском, Тулой и Наро-Фоминском.</p></div>
+      <div class="section-head"><div><h2 id="timeline-title">Карта битвы</h2></div><p>Выберите событие или точку на карте. Узнайте, что происходило в Москве, под Волоколамском, Тулой и Наро-Фоминском.</p></div>
       <div class="atlas-layout">
         <div class="atlas-map" aria-label="Карта западных и южных подступов к Москве">
           <div class="map-geography">
@@ -71,7 +71,7 @@
   </section>
   <section class="family section" id="family" aria-labelledby="family-title">
     <div class="wrap">
-      <div class="section-head"><div><p class="kicker">СЕМЕЙНЫЙ АРХИВ</p><h2 id="family-title">Николай<br>Воронов</h2></div><p>Два портрета из семейного альбома и записи о службе помогают восстановить биографию Николая Петровича Воронова.</p></div>
+      <div class="section-head"><div><h2 id="family-title">Николай Воронов</h2></div><p>Два портрета из семейного альбома и записи о службе помогают восстановить биографию Николая Петровича Воронова.</p></div>
       <div class="family-window"><div class="family-track">
       <div class="family-layout">
         <figure class="family-portrait">
@@ -92,7 +92,7 @@
       </div>
       <div class="family-later">
         <figure><button class="photo-button" type="button" data-photo="voronovLater"><img src="assets/voronovLater.jpg" alt="Николай Воронов в послевоенные годы, с наградами" loading="lazy" width="650" height="926"><span>Увеличить портрет</span></button></figure>
-        <div><p class="kicker">ПОСЛЕ ВОЙНЫ</p><h3>Портрет с наградами</h3><p>На позднем семейном портрете Николай Петрович снят с наградами. Фотография дополняет запись о службе. Даты и основания награждений можно уточнить по наградным документам.</p></div>
+        <div><h3>Портрет с наградами</h3><p>На позднем семейном портрете Николай Петрович снят с наградами. Фотография дополняет запись о службе. Даты и основания награждений можно уточнить по наградным документам.</p></div>
       </div>
       <div class="family-details">
         <div>
@@ -109,7 +109,7 @@
   </section>
   <section class="collection section" id="heroes">
     <div class="wrap">
-      <div class="section-head"><div><p class="kicker">БИОГРАФИИ</p><h2>Лица обороны</h2></div><p>Командиры и бойцы, чьи биографии помогают увидеть оборону Москвы с разных сторон.</p></div>
+      <div class="section-head"><div><h2>Лица обороны</h2></div><p>Командиры и бойцы, чьи биографии помогают увидеть оборону Москвы с разных сторон.</p></div>
       <div class="tools">
         <div class="filters" role="group" aria-label="Фильтр по роли">
           <button type="button" class="filter" data-filter="all" aria-pressed="true">Все</button>
@@ -127,7 +127,7 @@
   <section class="cinema section" id="film" aria-labelledby="film-title">
     <div class="wrap cinema-layout">
       <div class="cinema-copy">
-        <p class="kicker">КИНОДОКУМЕНТ · 1942</p><h2 id="film-title">Москва в кадре</h2>
+        <h2 id="film-title">Москва в кадре</h2>
         <p>Кремль, городские улицы, аэростаты заграждения. В начале фильма о битве камера показывает, как выглядела военная столица.</p>
         <p class="film-credit">Фрагмент фильма «Разгром немецких войск под Москвой». Режиссёры Леонид Варламов и Илья Копалин. Центральная студия кинохроники, 1942.</p>
         <a class="text-link" href="sources.html?v=portraits#film-source">Происхождение фрагмента</a>
@@ -140,7 +140,7 @@
   </section>
   <section class="archive section" id="archive">
     <div class="wrap">
-      <div class="section-head"><div><p class="kicker">ФОТОГРАФИИ И ДОКУМЕНТЫ</p><h2>Читальный зал</h2></div><p>Как выглядела Москва во время войны и как о событиях писали современники. Открывайте фотографии крупным планом и переходите к документам.</p></div>
+      <div class="section-head"><div><h2>Читальный зал</h2></div><p>Как выглядела Москва во время войны и как о событиях писали современники. Открывайте фотографии крупным планом и переходите к документам.</p></div>
       <div class="archive-grid">
         <figure><button class="photo-button" type="button" data-photo="artillery"><img src="assets/artillery.jpg" alt="Артиллеристы на позиции в Московской области" loading="lazy" width="1024" height="537"><span>Увеличить фото</span></button><figcaption><span>3 декабря 1941</span><h3>Оборона Москвы</h3></figcaption></figure>
         <figure><button class="photo-button" type="button" data-photo="city"><img src="assets/city.jpg" alt="Москва в военное время, осень или зима 1941 года" loading="lazy" width="1400" height="925"><span>Увеличить фото</span></button><figcaption><span>Октябрь – декабрь 1941</span><h3>Город во время войны</h3></figcaption></figure>
@@ -156,7 +156,6 @@
   </section>
 
 </main>
-<canvas class="flyby" width="640" height="360" aria-hidden="true"></canvas>
 <footer><div class="wrap footer-inner">
   <div><a class="brand" href="#top"><img class="mark" src="assets/museum-mark.png" alt="" width="44" height="44"><span>Герои Московской битвы<small>Цифровой музей</small></span></a><p>К 85-летию начала контрнаступления под Москвой.</p></div>
   <div class="footer-links"><a href="https://www.prlib.ru/history/619184" target="_blank" rel="noopener">Историческая справка</a><a href="sources.html">Источники экспозиции</a><a href="#top">В начало</a></div>

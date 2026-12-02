@@ -13,18 +13,28 @@ if (window.gsap && window.ScrollTrigger) {
       gsap.ticker.add(tick);
     }
 
-    gsap.timeline({ defaults: { ease: 'power2.out' } })
-      .from('.hero-image', { scale: 1.04, duration: 1.5, clearProps: 'transform' })
-      .from('.hero h1 span', { y: 17, opacity: 0.62, duration: 0.73, stagger: 0.13, clearProps: 'all' }, 0)
-      .from('.hero-lede, .hero-actions', { y: 10, opacity: 0.74, duration: 0.55, stagger: 0.1, clearProps: 'all' }, 0.29);
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('.hero-image', { scale: 1.12, opacity: 0.25, duration: 1.65, clearProps: 'transform,opacity' })
+      .fromTo('.hero h1 span',
+        { y: 35, clipPath: 'inset(0 -8px 106% -8px)' },
+        { y: 0, clipPath: 'inset(-12px -8px -24px -8px)', duration: 0.94, stagger: 0.15, clearProps: 'transform,clipPath' },
+        0.15)
+      .from('.hero-period, .hero-lede, .hero-actions',
+        { y: 15, opacity: 0, duration: 0.55, stagger: 0.09, clearProps: 'transform,opacity' },
+        0.67);
 
-    for (const section of document.querySelectorAll('main .section')) {
-      const headings = section.querySelectorAll('h2, .section-head > p, .atlas-layout, .film-frame');
-      gsap.from(headings, {
-        y: 15, opacity: 0.72, duration: 0.56, stagger: 0.08, clearProps: 'all',
-        scrollTrigger: { trigger: section, start: 'top 88%', once: true }
+    const film = document.querySelector('#archive-film');
+    const filmReveal = gsap.fromTo(film,
+      { clipPath: 'inset(0 48% 0 48%)' },
+      {
+        clipPath: 'inset(0 0% 0 0%)',
+        duration: 0.85,
+        ease: 'power3.inOut',
+        clearProps: 'clipPath',
+        scrollTrigger: { trigger: film, start: 'top 86%', once: true }
       });
-    }
+    const finishFilmReveal = () => filmReveal.progress(1);
+    film.addEventListener('focus', finishFilmReveal);
 
     const geography = document.querySelector('.map-geography');
     const camera = geography.querySelector('.atlas-camera');
@@ -56,38 +66,6 @@ if (window.gsap && window.ScrollTrigger) {
     document.querySelector('#dates').addEventListener('pointerdown', finishZoom);
     document.querySelector('.atlas-story').addEventListener('pointerdown', finishZoom);
     for (const button of markers.querySelectorAll('button')) button.addEventListener('click', finishZoom);
-
-    const flyby = document.querySelector('.flyby');
-    const context = flyby.getContext('2d');
-    const frames = new Image();
-    frames.src = 'assets/mig-flyby.webp';
-    const playhead = { frame: 0 };
-    const flight = gsap.to(playhead, {
-      frame: 47, duration: 2.7, ease: 'none', paused: true,
-      onUpdate() {
-        if (!context || !frames.naturalWidth) return;
-        const i = Math.round(playhead.frame);
-        context.clearRect(0, 0, 640, 360);
-        context.globalAlpha = Math.min(1, i / 4, (47 - i) / 8);
-        context.drawImage(frames, (i % 6) * 640, Math.floor(i / 6) * 360,
-          640, 360, 0, 0, 640, 360);
-      },
-      onComplete() { flyby.style.visibility = 'hidden'; }
-    });
-    let pending = false;
-    function launchFlight() {
-      if (!context || !frames.naturalWidth) return;
-      pending = false;
-      flyby.style.visibility = 'visible';
-      flight.restart();
-    }
-    const flightTrigger = ScrollTrigger.create({
-      trigger: '#timeline', start: 'top 75%', end: 'top top',
-      onEnter() { pending = true; launchFlight(); },
-      onLeaveBack() { pending = false; flight.pause(); flyby.style.visibility = 'hidden'; },
-      onLeave() { pending = false; }
-    });
-    frames.onload = () => { if (pending && flightTrigger.isActive) launchFlight(); };
 
     const archive = document.querySelector('.family');
     const windowEl = archive.querySelector('.family-window');
@@ -129,12 +107,11 @@ if (window.gsap && window.ScrollTrigger) {
       window.removeEventListener('load', refresh);
       camera.setAttribute('viewBox', '213.65 33.45 5.2 2.76');
       archiveMotion.revert();
-      frames.onload = null;
-      flyby.style.visibility = 'hidden';
       geography.removeEventListener('focusin', finishZoom);
       document.querySelector('#dates').removeEventListener('pointerdown', finishZoom);
       document.querySelector('.atlas-story').removeEventListener('pointerdown', finishZoom);
       for (const button of markers.querySelectorAll('button')) button.removeEventListener('click', finishZoom);
+      film.removeEventListener('focus', finishFilmReveal);
       observer.disconnect();
       if (lenis) {
         gsap.ticker.remove(tick);
