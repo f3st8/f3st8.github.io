@@ -97,6 +97,15 @@ function normalize(text) {
   return text.toLocaleLowerCase('ru').replaceAll('ё', 'е').trim();
 }
 
+function featurePerson(person) {
+  const copy = document.querySelector('#featured-copy');
+  const figure = document.querySelector('#featured-image');
+  copy.innerHTML = '<p class="kicker">' + person.role + '</p><h3>' + person.name + '</h3><p>' + person.lead + '</p><button type="button" class="bio-open">Открыть биографию</button>';
+  copy.querySelector('button').addEventListener('click', () => showPerson(person));
+  figure.innerHTML = '<img src="' + imagePath(person.id) + '" alt="' + person.name + '"><figcaption>' + photographs[person.id].date + ' · ' + photoCredit(person.id) + '</figcaption>';
+  for (const button of portraitList.children) button.setAttribute('aria-pressed', String(button.dataset.id === person.id));
+}
+
 function renderPeople() {
   const query = normalize(search.value);
   const items = people.filter(person =>
@@ -107,13 +116,13 @@ function renderPeople() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'portrait';
-    const visual = '<img alt="" loading="lazy" src="' + imagePath(person.id) + '">';
-    button.innerHTML = '<figure>' + visual + '</figure><span class="info"><span class="role">' +
-      person.role + '</span><strong>' + person.name +
-      '</strong><span class="read">Читать биографию</span></span>';
-    button.addEventListener('click', () => showPerson(person));
+    button.textContent = person.name;
+    button.dataset.id = person.id;
+    button.addEventListener('click', () => featurePerson(person));
     return button;
   }));
+  document.querySelector('.people-stage').hidden = !items.length;
+  if (items.length) featurePerson(items[0]);
   document.querySelector('#empty').hidden = items.length > 0;
   document.querySelector('#result-count').textContent = 'Найдено биографий: ' + items.length;
 }
@@ -156,7 +165,13 @@ const mapButtons = places.map(place => {
   button.style.left = (x * 100) + '%';
   button.style.top = (y * 100) + '%';
   button.setAttribute('aria-controls', 'event');
-  button.addEventListener('click', () => showEvent(place.event));
+  button.addEventListener('click', click => {
+    showEvent(place.event);
+    if (click.detail > 0 && window.matchMedia('(max-width: 850px)').matches) {
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+      eventPanel.scrollIntoView({ block: 'start', behavior });
+    }
+  });
   return button;
 });
 
